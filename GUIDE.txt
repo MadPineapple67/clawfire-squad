@@ -1,0 +1,56 @@
+喵弹突击  /  Clawfire Squad
+六关战役 · Beta 0.9.1
+
+首次打开默认英文、最高画质。点 EN / 中文 切换语言。手机卡顿可在「设置 → 画质与动效」切换流畅或极简，并独立调整镜头震动和战斗闪光。
+
+用浏览器打开托管页面，点击「开始游戏」或按 Enter 启动。手机仅支持横屏。切换语言和声音设置后会在本机保存。
+标题可选单人或本地双人。单人整备时长按出发一秒。双人各自整备并确认就绪，倒计时三秒后出发。两人各有升级预算。出发时保存整备，过关后存到下一关。关内检查点不会跨次保留。回到同一浏览器和同一发布页，从标题选择「继续战役」。另开战役会在出发时覆盖原存档。请保留网站数据，关闭无痕窗口、清除数据或更换网站可能导致无法续玩。
+
+反馈
+从标题右下角、暂停 → 设置或战役通关页打开「公测反馈」，切换问题类型并复制。回到游戏发布页，粘贴信息并说明问题和复现步骤。浏览器不允许复制时可长按选择文字或截图。游戏不会自动发帖。
+
+键盘
+战斗画面用金色标记 P1，青色标记 P2。双人选角按 F 或手柄 X 可查看操作表。暂停后可在设置中查看和更改按键。
+A / D 移动，W / S 瞄准，J 射击，空格跳跃，Shift 翻滚，Q 切换武器，E 交互，Esc 暂停。
+双人选角时按 Tab 可改键。选择「P2 无小键盘」后保存，P2 用方向键移动，U 射击、I 跳跃、O 换枪、P 翻滚、K 交互，7/8/9 选武器。
+整备车内选择 2 或 3 号位后选武器。升级和换装都可撤销，出发时自动采用当前配装。
+
+手机
+在屏幕左侧按下并拖动摇杆。右侧可同时按射击、跳跃等键。可下车或接管工坊时，翻滚左侧会出现「下车」或「长按接管」。右上方可暂停或请求全屏。战斗中转到竖屏会自动暂停，转回横屏后点「继续」。关掉触控后，可点左侧手形图标恢复。触屏只操作 P1，P2 需要外接键盘或手柄。
+点按对白可补全或翻到下一句。长按右下角 0.8 秒跳过。键盘或手柄按画面提示长按，松手取消。
+机甲用摇杆上下瞄准，左右回正。光翼按住「瞄准」再上下拖动可调整射角，按住「蓄力」发射光束。
+浏览器若暂时无声，确认页面已获得焦点并点按一次。游戏不会主动修改设备音量。
+
+第六关
+机甲追击共用装甲，P1 操作左肩、P2 操作右肩。光翼战两人各自飞行，平台枪战仍可并肩作战。
+刀战和徒手近战由 P1 根据提示操作。三场终战共用三分钟，过场不扣时。
+
+© 2026 MadPineapple67。游戏免费游玩，未经授权请勿修改、重新发布或售卖。
+官方试玩页 https://madpineapple67.itch.io/clawfire
+
+Clawfire Squad  /  Six missions  /  Beta 0.9.1
+
+New players start in English at the Highest quality setting. Use Settings → Graphics & motion for Smooth or Minimal graphics and separate controls for camera shake and combat flashes.
+
+Click Play or press Enter. Pick solo or local co-op and choose a mission. In solo play, hold Launch for one second. In co-op, each player has a separate upgrade budget. Both players must ready up for a three-second countdown. The game remembers your language and sound preferences on this device.
+
+Controls
+P1 is gold. P2 is cyan. Press F or gamepad X on the co-op character screen to check the controls. Pause and open Settings to change them.
+P1 uses A and D to move, W and S to aim, J to fire, Space to jump, Shift to roll, Q to switch weapons, E to interact and Esc to pause.
+Without a number pad, press Tab on the character screen, choose “P2 · No numpad” and save. P2 uses the arrow keys, U to fire, I to jump, O to switch weapons, P to roll, K to interact and 7, 8 or 9 to select a weapon.
+In the armory, select slot 2 or 3, then choose a weapon. You can undo changes before leaving. Deploying saves your loadout. Clearing a mission saves the next armory. In-mission checkpoints last only for the current session. Choose Continue on the same site and browser. A new run replaces the save when you deploy. Clearing site data or closing a private window may remove the save.
+
+Feedback
+Open Beta feedback from the title, Pause → Settings, or the campaign ending. Pick a topic and copy the report. Paste it on the game page and add what happened and how to reproduce it. Select the text or take a screenshot if copying is unavailable. The game does not post automatically.
+
+Touch
+Touch controls P1 only. P2 needs a keyboard or gamepad. Tap to reveal or advance dialogue. Hold the bottom-right skip prompt for 0.8 seconds to skip. Release to cancel.
+In the mech, aim up or down and move sideways to recenter. In flight, hold AIM and move the stick vertically to aim without changing altitude. Hold BEAM to charge.
+Landscape only. Rotating to portrait pauses combat. Rotate back and tap Continue. If you disable touch controls, tap the hand on the left to restore them. Drag on the left to move and aim. You can hold Fire while tapping Jump on the right. An extra button appears next to Roll when you can exit a vehicle or hold to claim a workshop. If the browser is silent, tap the game to give it focus.
+
+Mission 6
+The mech shares one armor bar. P1 controls the left shoulder and P2 the right. Fly separately in the Lightwing chase and fight together on the platform. Only P1 responds to the final duel prompts. The last three fights share a three-minute timer. Cutscenes do not use up time.
+
+© 2026 MadPineapple67. All rights reserved.
+This game is free to play. Unauthorized redistribution, modification, or commercial resale is prohibited.
+Official game page https://madpineapple67.itch.io/clawfire
