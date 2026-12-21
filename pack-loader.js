@@ -12,6 +12,7 @@ window.clawfireAllowedSource = function() {
     if (host === 'godothub.com' || host.endsWith('.godothub.com')) return true;
     if (host === 'madpineapple67.itch.io') return true;
     if (host === 'madpineapple67.github.io' && (!asset || url.pathname.startsWith('/clawfire-squad/'))) return true;
+    if (host === 'clawfire-squad-dpvnrzy097ak.edgeone.dev') return true;
     if (asset) return ['html-classic.itch.zone','html.itch.zone'].includes(host);
     return host === 'itch.io' || host === 'www.itch.io';
   }
