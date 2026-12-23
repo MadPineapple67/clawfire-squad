@@ -57,13 +57,13 @@ button{font:inherit;background:#ffca59;color:#0c1723;border:0;cursor:pointer;bor
 <textarea id="report-text" aria-labelledby="report-heading" readonly></textarea>
 <button id="report-copy"></button><button id="report-back"></button>
 </section></div>
-<script src="beta.js?v=0.9.1"></script>
-<link rel="stylesheet" href="touch.css?v=0.9.1">
-<script src="touch.js?v=0.9.1"></script><script src="pack-loader.js?v=0.9.1-eo2"></script>
+<script src="beta.js?v=0.9.2"></script>
+<link rel="stylesheet" href="touch.css?v=0.9.2">
+<script src="touch.js?v=0.9.2"></script><script src="pack-loader.js?v=0.9.2"></script>
 <script src="index.js"></script><script>
-const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":403263464,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const release={"key":"h+Xi/VbXmOzcy9eR2RKixQWnlt0ZT7cwM9gVHcHoDos=","manifest":"e36ec7fff7917e345b736c1225000682a93eb41f8b5d7fa6783bace2de1e033c"};
-const version='0.9.1';
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":413118896,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const release={"key":"b4H7zUiftvopvEnuDx42Yod4iDkvTephyMatVkiX+ZE=","manifest":"c67501f37d011f3b33c0a5399eb0f5ce600dcd9b86e0618ece16047f54370923"};
+const version='0.9.2';
 const byId=id=>document.getElementById(id);
 const start=byId('start'),message=byId('message'),progress=byId('progress'),language=byId('locale');
 let zh=false;
@@ -77,7 +77,7 @@ function labels(){
  byId('mission').textContent='BETA '+version+(zh?'   ·   单人 / 本地双人':'   ·   Solo / Local co-op');
  start.textContent=zh?'开始游戏':'Play';
  language.textContent=zh?'中文 / EN':'EN / 中文';
- byId('load-note').textContent=zh?'首次加载约 420 MB · 建议使用 Wi-Fi':'First load ≈ 420 MB · Wi-Fi recommended';
+ byId('load-note').textContent=zh?'首次加载约 425 MB · 建议使用 Wi-Fi':'First load ≈ 425 MB · Wi-Fi recommended';
  let available=true;
  try{localStorage.getItem('clawfire.armory.v1');}catch(_){available=false;}
  byId('help').textContent=!available?(zh?'仅限横屏 · 浏览器已禁用存储，本次无法存档。':'Landscape only · Storage blocked. This run cannot be saved.'):zh?'仅限横屏 · 触控仅操作 1P\n存档保存在当前浏览器，从本关整备继续。':'Landscape only · Touch for P1\nResume from the armory in this browser.';

@@ -1,10 +1,13 @@
 喵弹突击  /  Clawfire Squad
-六关战役 · Beta 0.9.1
+六关战役 · Beta 0.9.2
 
 首次打开默认英文、最高画质。点 EN / 中文 切换语言。手机卡顿可在「设置 → 画质与动效」切换流畅或极简，并独立调整镜头震动和战斗闪光。
 
 用浏览器打开托管页面，点击「开始游戏」或按 Enter 启动。手机仅支持横屏。切换语言和声音设置后会在本机保存。
 标题可选单人或本地双人。单人整备时长按出发一秒。双人各自整备并确认就绪，倒计时三秒后出发。两人各有升级预算。出发时保存整备，过关后存到下一关。关内检查点不会跨次保留。回到同一浏览器和同一发布页，从标题选择「继续战役」。另开战役会在出发时覆盖原存档。请保留网站数据，关闭无痕窗口、清除数据或更换网站可能导致无法续玩。
+
+第一关先跟随亮框升级猫砂霰弹和鱼骨冲锋枪的威力，再按「重置升级」退回全部练习费用。随后可以自由搭配。双人共用一次练习。
+同一检查点每阵亡 3 次，获得 1 点可恢复护盾，最多 3 点。已获得的护盾等级会保留到本轮战役结束。
 
 反馈
 从标题右下角、暂停 → 设置或战役通关页打开「公测反馈」，切换问题类型并复制。回到游戏发布页，粘贴信息并说明问题和复现步骤。浏览器不允许复制时可长按选择文字或截图。游戏不会自动发帖。
@@ -28,11 +31,14 @@ A / D 移动，W / S 瞄准，J 射击，空格跳跃，Shift 翻滚，Q 切换�
 © 2026 MadPineapple67。游戏免费游玩，未经授权请勿修改、重新发布或售卖。
 官方试玩页 https://madpineapple67.itch.io/clawfire
 
-Clawfire Squad  /  Six missions  /  Beta 0.9.1
+Clawfire Squad  /  Six missions  /  Beta 0.9.2
 
 New players start in English at the Highest quality setting. Use Settings → Graphics & motion for Smooth or Minimal graphics and separate controls for camera shake and combat flashes.
 
 Click Play or press Enter. Pick solo or local co-op and choose a mission. In solo play, hold Launch for one second. In co-op, each player has a separate upgrade budget. Both players must ready up for a three-second countdown. The game remembers your language and sound preferences on this device.
+
+Mission 1 starts with a guided upgrade. Follow the highlights to boost the Litter Shotgun and Fishbone SMG, then select Reset for a full refund. Both players share the exercise. You can then spend your cans freely.
+Every three deaths at the same checkpoint grant one rechargeable shield point, up to three. Your shield level carries through the rest of the campaign.
 
 Controls
 P1 is gold. P2 is cyan. Press F or gamepad X on the co-op character screen to check the controls. Pause and open Settings to change them.
