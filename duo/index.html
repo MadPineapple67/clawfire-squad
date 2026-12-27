@@ -63,14 +63,14 @@ button{font:inherit;background:#ffca59;color:#0c1723;border:0;cursor:pointer;bor
 <textarea id="report-text" aria-labelledby="report-heading" readonly></textarea>
 <button id="report-copy"></button><button id="report-back"></button>
 </section></div>
-<script src="beta.js?v=0.9.3-duo.1"></script>
-<link rel="stylesheet" href="touch.css?v=0.9.3-duo.1">
-<link rel="stylesheet" href="duo.css?v=0.9.3-duo.1-screen">
-<script src="duo.js?v=0.9.3-duo.1-screen"></script><script src="touch.js?v=0.9.3-duo.1-screen"></script><script src="pack-loader.js?v=0.9.3-duo.1"></script>
+<script src="beta.js?v=0.9.3-duo.2"></script>
+<link rel="stylesheet" href="touch.css?v=0.9.3-duo.2">
+<link rel="stylesheet" href="duo.css?v=0.9.3-duo.2">
+<script src="duo-music.js?v=0.9.3-duo.2"></script><script src="duo.js?v=0.9.3-duo.2"></script><script src="touch.js?v=0.9.3-duo.2"></script><script src="pack-loader.js?v=0.9.3-duo.2"></script>
 <script src="index.js"></script><script>
-const config={"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":402331916,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const release={"key":"Nb1tgDm4RE0OpenY55PDbfmN44Xjv2blBDFHmFhkYTw=","manifest":"f91edbc59a06afbefaa7f0157ae66c0ab1817b730c72fc44974fef2e78ea2d33"};
-const version='0.9.3-duo.1';
+const config={"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":264257560,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const release={"key":"pbOFMuYNzIae45GMy2ecWonnEY3CQgPX+rVNce5xzSY=","manifest":"c433fb6f9f47bbe732258d509d67c940277fc4d5181134a111958a25d799584c"};
+const version='0.9.3-duo.2';
 const byId=id=>document.getElementById(id);
 const start=byId('start'),message=byId('message'),progress=byId('progress'),language=byId('locale');
 let zh=true;
@@ -84,7 +84,7 @@ function labels(){
  byId('mission').textContent='BETA '+version;
  start.textContent=zh?'开始游戏':'Play';
  language.textContent=zh?'中文 / EN':'EN / 中文';
- byId('load-note').textContent=zh?'首次加载约 415 MB · 建议使用 Wi-Fi':'First load ≈ 415 MB · Wi-Fi recommended';
+ byId('load-note').textContent=zh?'首次加载约 277 MB · 建议使用 Wi-Fi':'First load ≈ 277 MB · Wi-Fi recommended';
  let available=true;
  try{localStorage.getItem('clawfire.duo.armory.v1');}catch(_){available=false;}
  byId('help').textContent=available?(zh?'上屏点按 · 下屏操作\n点「布局」对齐折痕':'Tap above · Play below\nAdjust the fold in Layout'):(zh?'存储已禁用，本次无法存档。':'Storage disabled. Saving unavailable.');

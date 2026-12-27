@@ -36,7 +36,7 @@ window.clawfireStartGame = async function(engine, config, onProgress, phase=()=>
     if (!window.crypto?.subtle) throw new Error('Secure browser required');
   }
   phase('MANIFEST');
-  const response = await fetch('pack-manifest.json', {cache:'no-cache'});
+  const response = await fetch('pack-manifest.json?v=0.9.3-duo.2', {cache:'no-cache'});
   if (!response.ok) throw new Error('Cannot load resource manifest: HTTP '+response.status);
   let manifest, key;
   if (release) {
@@ -65,7 +65,7 @@ window.clawfireStartGame = async function(engine, config, onProgress, phase=()=>
   let offset = 0;
   onProgress(0,manifest.size);
   async function loadPart(part,index,retry) {
-    const result = await fetch(part.file,retry ? {cache:'reload'} : {});
+    const result = await fetch(part.file+'?v=0.9.3-duo.2',retry ? {cache:'reload'} : {});
     if (!result.ok) throw new Error('Cannot load '+part.file+': HTTP '+result.status);
     const end = offset + part.size;
     if (release) {

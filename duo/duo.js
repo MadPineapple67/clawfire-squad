@@ -20,7 +20,13 @@ window.clawfireDuo = (() => {
   function remember() {
     try {localStorage.setItem(pref,JSON.stringify({mode,fraction}));} catch (_) {}
   }
-  const api={split:false,translate,mount,navigation,fullscreen};
+  const api={split:false,translate,mount,navigation,fullscreen,resolution};
+  function resolution(quality) {
+    const height=[720,540,360][quality] || 540;
+    if(canvas.height===height) return;
+    canvas.width=height*16/9;
+    canvas.height=height;
+  }
   const tr=(zh,english)=>en?english:zh;
   const panel=document.createElement('section');
   panel.id='deck';
@@ -257,7 +263,7 @@ window.clawfireDuo = (() => {
   }
   function mount(callbacks) {
     bridge=callbacks;
-    canvas.width=1280;canvas.height=720;
+    resolution(1);
     by('layout-open').onclick=()=>show(by('layout-box').hidden);
     by('close-layout').onclick=()=>show(false);
     by('screen-open').onclick=fullscreen;

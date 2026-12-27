@@ -1,5 +1,5 @@
 喵弹突击  /  Clawfire Squad
-六关战役 · Beta 0.9.3-duo.1
+六关战役 · Beta 0.9.3-duo.2
 
 首次打开默认英文、最高画质。点 EN / 中文 切换语言。手机卡顿可在「设置 → 画质与动效」切换流畅或极简，并独立调整镜头震动和战斗闪光。
 
@@ -31,7 +31,7 @@ A / D 移动，W / S 瞄准，J 射击，空格跳跃，Shift 翻滚，Q 切换�
 © 2026 MadPineapple67。游戏免费游玩，未经授权请勿修改、重新发布或售卖。
 官方试玩页 https://madpineapple67.itch.io/clawfire
 
-Clawfire Squad  /  Six missions  /  Beta 0.9.3-duo.1
+Clawfire Squad  /  Six missions  /  Beta 0.9.3-duo.2
 
 New players start in English at the Highest quality setting. Use Settings → Graphics & motion for Smooth or Minimal graphics and separate controls for camera shake and combat flashes.
 
