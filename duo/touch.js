@@ -38,6 +38,9 @@
       canvas.dispatchEvent(new KeyboardEvent(pressed?'keydown':'keyup',{
         code:nav[0],key:nav[0],keyCode:nav[1],which:nav[1],bubbles:true,cancelable:true
       }));
+      // Let Godot consume the synthetic menu key before restoring touch hints.
+      if (pressed) requestAnimationFrame(() => requestAnimationFrame(markTouch));
+      else markTouch();
       return;
     }
     if (handler) {handler(actions[code], pressed); return;}
