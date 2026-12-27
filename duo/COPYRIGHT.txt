@@ -1,0 +1,14 @@
+Clawfire Squad / 喵弹突击
+© 2026 MadPineapple67. All rights reserved.
+https://madpineapple67.itch.io/clawfire
+
+This game is free to play. Please share the official game link.
+No permission is granted to repackage, modify, redistribute, or sell the
+game without authorization. Third-party materials retain their own licenses.
+
+本游戏可免费游玩，欢迎分享官方游戏链接。
+未经授权，请勿重新打包、修改、分发或售卖本游戏。
+第三方素材和组件按各自的许可使用。
+
+Godot Engine · https://godotengine.org/license/
+See AUDIO-SOURCES.txt and FONT-OFL.txt for additional credits and licenses.

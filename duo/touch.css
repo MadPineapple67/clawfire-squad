@@ -1,0 +1,69 @@
+#touch-ui {position:fixed;inset:0;pointer-events:none;z-index:5;display:none;user-select:none;-webkit-user-select:none}
+#touch-ui.enabled {display:block}
+canvas {touch-action:none}
+body:not(.in-game) #touch-zone,body:not(.in-game) #touch-pad,body:not(.in-game) #touch-actions,body:not(.in-game) #touch-tools [data-code] {display:none!important}
+body.game-paused #touch-zone,body.game-paused #touch-pad,body.game-paused #touch-actions {display:none!important}
+#touch-ui button,#touch-pad {pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent;color:#fff1d0;border:1px solid #ead29b88;background:#10242bb3;box-sizing:border-box}
+#touch-ui button {padding:0;border-radius:50%;font:bold 13px system-ui;width:72px;height:72px}
+#touch-ui button.held {background:#a96b22d9;border-color:#ffe3a0}
+#touch-zone {position:absolute;left:env(safe-area-inset-left,0px);top:28%;bottom:env(safe-area-inset-bottom,0px);width:43%;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+#touch-pad {display:none;position:fixed;transform:translate(-50%,-50%);pointer-events:none;width:clamp(108px,34vh,148px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#dfb75e33 0 22%,#10242b99 24%);font:clamp(19px,6vh,26px) system-ui}
+#touch-pad span {position:absolute;pointer-events:none;transform:translate(-50%,-50%)}
+#touch-pad .up {top:14%;left:50%} #touch-pad .down {top:86%;left:50%} #touch-pad .left {left:14%;top:50%} #touch-pad .right {left:86%;top:50%}
+#touch-stick {width:26%;height:26%;border-radius:50%;background:#edbd6688;left:37%;top:37%;transform:none}
+/* Keep the entire ground row at the lower edge of the safe area.
+   Only swap/beam sits above fire, as far into the side margin as possible. */
+#touch-actions {--u:clamp(.8px,min(.25vh,.14vw),1.12px);position:absolute;
+ right:max(6px,calc(env(safe-area-inset-right,0px) + 4px));bottom:max(7px,calc(env(safe-area-inset-bottom,0px) + 4px));
+ width:calc(283 * var(--u));height:calc(151 * var(--u))}
+#touch-actions button {position:absolute;--d:66;--x:0;--y:0;right:calc(var(--x) * var(--u));bottom:calc(var(--y) * var(--u));
+ width:calc(var(--d) * var(--u));height:calc(var(--d) * var(--u));font-size:clamp(11px,calc(13 * var(--u)),15px);
+ line-height:1.1;text-shadow:0 1px 3px #000,0 0 2px #000}
+#touch-actions button:not(.held) {background:#10242b73}
+#touch-actions [data-code=KeyJ] {--d:78;border-color:#ffc77eac}
+#touch-actions [data-code=KeyJ]:not(.held) {background:#92562580}
+#touch-actions [data-code=KeyJ].held {background:#c77e29ed}
+#touch-actions [data-code=Space] {--x:85}
+#touch-actions [data-code=ShiftLeft] {--x:158;--d:62}
+#touch-actions [data-code=KeyQ] {--x:11;--y:85;--d:56}
+#touch-actions [data-code=KeyE] {--x:227;--d:56;white-space:pre-line;font-size:clamp(10px,calc(12 * var(--u)),14px);border-color:#8adbdfdb;color:#befaff}
+#touch-actions [data-code=KeyE].held {background:#1f727bee;border-color:#b9ffff}
+#touch-ui[data-profile=flight] #touch-actions [data-code=KeyQ] {--x:6;--d:66}
+#touch-ui[data-profile=chase] #touch-actions [data-code=KeyQ] {--x:85;--y:0;--d:72;font-size:clamp(10px,calc(12 * var(--u)),14px)}
+#touch-ui[data-profile=duel] #touch-zone {display:none}
+#touch-ui[data-profile=duel] #touch-actions [data-code=KeyQ] {--x:158;--y:0;--d:66;font-size:clamp(10px,calc(12 * var(--u)),14px);border-color:#ff8b73;color:#ffcfbc}
+#touch-ui[data-profile=duel] #touch-actions [data-code=ShiftLeft] {--x:85;--d:66;color:#76e9ff;border-color:#76e9ff}
+body[data-controls=story] #touch-toggle,body[data-controls=story] #touch-tools {display:none!important}
+#touch-tools {position:absolute;right:max(10px,calc(env(safe-area-inset-right,0px) + 4px));top:max(8px,env(safe-area-inset-top));display:flex;gap:6px}
+#touch-tools button {width:54px;height:42px;border-radius:8px;font-size:11px}
+#touch-toggle {position:fixed;top:8px;left:max(8px,env(safe-area-inset-left));z-index:7;font:11px system-ui;padding:6px 9px;opacity:.75;display:none}
+/* Keep the translated names for accessibility and game-specific actions.
+   The three system controls have familiar silhouettes. */
+#touch-toggle, #touch-tools button {font-size:0; color:#ffdf9b; background-color:#0b1b29bb; border:1px solid #a6bac580; border-radius:7px}
+#touch-toggle {width:38px;height:36px;touch-action:manipulation}
+#touch-toggle::after,#touch-tools button::after {content:"";display:block;margin:auto;width:18px;height:18px;box-sizing:border-box}
+#touch-tools [data-code=Escape]::after {width:14px;border-inline:5px solid currentColor}
+#touch-fullscreen::after {border:2px solid currentColor;clip-path:polygon(0 0,38% 0,38% 20%,62% 20%,62% 0,100% 0,100% 38%,80% 38%,80% 62%,100% 62%,100% 100%,62% 100%,62% 80%,38% 80%,38% 100%,0 100%,0 62%,20% 62%,20% 38%,0 38%)}
+#touch-toggle::after {background:currentColor;clip-path:polygon(27% 4%,39% 4%,39% 49%,45% 49%,45% 31%,55% 31%,55% 49%,61% 49%,61% 35%,71% 35%,71% 54%,77% 54%,77% 42%,89% 42%,89% 75%,77% 97%,39% 97%,5% 62%,11% 53%,27% 63%)}
+body.touch-enabled #touch-toggle {border-color:#76edec;color:#76edec}
+body.in-game.touch-enabled:not(.game-paused) #touch-toggle {display:none!important}
+body.in-prep #touch-toggle {top:30vh}
+body.in-prep #touch-tools {top:30vh}
+/* Between both weapon racks, below the countdown and above the mechanic. */
+body.in-coop-prep #touch-toggle,body.in-coop-prep #touch-tools {top:calc(50% - min(7vw,12vh))}
+body.in-coop-prep #touch-toggle {left:auto;right:calc(50% + 3px)}
+body.in-coop-prep #touch-tools {right:auto;left:calc(50% + 3px)}
+body.in-coop-prep #touch-toggle,body.in-coop-prep #touch-tools button {width:min(42px,7vw,12vh);height:min(36px,10vh)}
+/* Leave both player cards, armour and the wallet clear in combat. */
+body.in-game #touch-tools {top:max(16vh,env(safe-area-inset-top))}
+body.in-game #touch-toggle {top:max(30vh,env(safe-area-inset-top));width:44px;height:44px}
+body.in-game:not(.touch-enabled) #touch-toggle {border-color:#ffcf74;background:#10242b;opacity:1}
+body.in-game #touch-tools button {width:clamp(44px,7vw,54px);height:clamp(40px,10.5vh,48px)}
+#rotate-hint {display:none;position:fixed;inset:0;z-index:8;background:#09141e;color:#ffe4a7;align-items:center;justify-content:center;
+ flex-direction:column;gap:26px;text-align:center;padding:24px;font:bold 19px system-ui;touch-action:none;user-select:none}
+#rotate-hint::before {content:"";width:72px;height:38px;border:3px solid #ffc363;border-radius:9px;box-shadow:inset -9px 0 #ffc363}
+@media (orientation:portrait) {
+ #rotate-hint {display:flex}
+ #touch-ui,#touch-toggle,#loading {visibility:hidden!important}
+}
+@media (max-height:450px) {#loading {gap:10px;font-size:14px} #loading h1 {font-size:27px;margin:0} #loading button {padding:10px 28px}}

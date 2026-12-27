@@ -1,0 +1,82 @@
+Clawfire Squad / 喵弹突击 — core sound effects v1
+
+Base material:
+Kenney — Impact Sounds 1.0 (2019)
+https://kenney.nl/assets/impact-sounds
+Kenney — Sci-fi Sounds 1.0 (2020)
+https://kenney.nl/assets/sci-fi-sounds
+Both source packs explicitly identify their license as Creative Commons Zero (CC0).
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Original source license texts are retained under assets/source/audio_kenney/.
+Sources were trimmed, filtered, layered, pitch-adjusted and combined with original
+procedural percussion / tonal layers using tools/bake_audio.py.
+Exact source files, generated clip hashes and measurements: core_v1/manifest.json.
+No Metal Slug audio was extracted or included.
+
+This notice concerns only assets/audio/core_v1/*.wav. Existing voice clips and
+the user-supplied bgms are separate assets and are not covered by this CC0 notice.
+
+Mission 3 thunder: "Thunder" by Jerimee (2015), CC BY 3.0.
+https://opengameart.org/content/thunder
+https://creativecommons.org/licenses/by/3.0/
+Source: https://opengameart.org/sites/default/files/thunderclap_0.ogg
+Based on Rene Nyffenegger's cSound thunder instrument, as credited by the author.
+Local asset: assets/audio/weather/thunderclap.wav (source was WAV despite its .ogg extension)
+Playback gain and pitch varied in game.
+
+Mission 5 boat engine: Kenney Sci-fi Sounds 1.0, engineCircular_001.ogg, CC0.
+Runtime copy: assets/audio/mission5_v1/boat_engine.ogg (unchanged source audio).
+
+Arcade SFX v2 / Missions 1–6
+All 192 edits use the existing CC0 recordings and original generated layers.
+Kenney — Impact Sounds and Sci-fi Sounds (credits and source packs above).
+Thimras — Battle at sea, https://opengameart.org/content/battle-at-sea
+rubberduck — 50 CC0 Sci-Fi SFX, https://opengameart.org/content/50-cc0-sci-fi-sfx
+rubberduck — 100 CC0 SFX #2, https://opengameart.org/content/100-cc0-sfx-2
+Local source pages and license notes: assets/source/mission5_audio/SOURCES.txt.
+The original core_v1 explosion also contributes to the eight new blast types.
+Offline cuts, resampling, layering, synthesis and dynamics: tools/bake_arcade_sfx.py
+Per-family sources and per-file SHA-256: assets/audio/arcade_v2/manifest.json
+No audio was extracted from other games.
+
+Combat SFX v4 / Missions 1–6
+37 cue families, three distinct edits per family. Original synthesis and
+edits of the local CC0 source collections credited above. Character barks
+are synthesized without voice samples. Tools and provenance in the project:
+tools/bake_combat_audio.py and assets/audio/combat_v4/manifest.json
+
+Impact SFX v5 / Missions 1–6
+Eight material and destruction cues, three takes each. Local CC0 recordings
+from rubberduck (100 CC0 SFX #2) and Thimras (Battle at sea), credited above,
+layered with original synthesis. See tools/bake_impact_audio.py and
+assets/audio/impact_v5/manifest.json for the source clips and hashes.
+
+Stage SFX v6 / Missions 1–6
+Gunshot Sounds, Copyright (c) 2009 Vincent Sevedge (Tabasco).
+https://opengameart.org/content/gunshot-sounds
+CC Attribution 3.0 Unported, per the notice in the source archive.
+https://creativecommons.org/licenses/by/3.0/
+Recordings were trimmed, pitch-adjusted, filtered, layered, mixed and resampled.
+
+Additional material released under CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+HaelDB — https://opengameart.org/content/male-gruntyelling-sounds
+rubberduck — https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+rubberduck — https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+Eldritch Grim — https://opengameart.org/content/impactsgunsfx
+RUOK — https://opengameart.org/content/action-gameshmup-sfx-pack
+faxcorp — https://opengameart.org/content/electricity-game-sound-pack
+The edits also use the credited local CC0 packs above, earlier field_v3
+effects, and original synthesized layers. No SNK recordings were used.
+Source inventory and attribution are kept in assets/source/stage_audio/.
+Edits and hashes are documented in tools/bake_stage_audio.py and
+assets/audio/stage_v6/manifest.json.
+
+Forge SFX v7 / Missions 1–6
+The current effects bank is original synthesized PCM. A shared pressure
+pulse excites the material resonators, mechanical actions and discharges.
+Enemy actions, player damage and the two equipment cues use no speech.
+No recordings, third-party samples, music or other games are inputs to
+tools/bake_forge_audio.py. File hashes are in assets/audio/forge_v7/manifest.json.
+The preceding credits cover earlier editions and the optional original kit.
