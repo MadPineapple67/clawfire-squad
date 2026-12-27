@@ -81,6 +81,16 @@ body.duo #layout-open{top:calc(var(--deckY) + 5px + var(--rail)*.075);left:calc(
 .short-deck #layout-box{gap:4px;padding:6px}
 .short-deck #layout-box button{padding:6px}
 .short-deck #explain{display:none}
+#layout-buttons{display:flex;gap:8px}
+#layout-buttons #screen-open{background:#314859;color:#d0e5fa}
+#layout-box.help>:not(#screen-help,#layout-buttons),#layout-box.help #screen-open{display:none}
+#screen-help strong{font-size:1.12em;color:var(--gold)}
+#screen-help p{margin:.65em 0 0;color:#edf6fc;line-height:1.5;font-weight:500}
+#screen-help p:last-child{color:#abd4df}
+#touch-fullscreen[hidden]{display:none!important}
+#touch-fullscreen[aria-pressed=true]::after{transform:scale(.75);border-color:var(--ice)}
+#layout-box.help{width:min(92vw,460px)}
+.short-deck #screen-help{font-size:12px}
 body.duo.short-deck #touch-ui #touch-actions,body.duo.short-deck #touch-ui #touch-zone,body.duo.short-deck #touch-ui #touch-pad,.short-deck #telemetry{top:60%}
 body.duo.narrow-deck:not(.short-deck) #touch-ui #touch-actions{height:calc(280 * var(--u))}
 body.duo.narrow-deck:not(.short-deck) #touch-actions [data-code=ShiftLeft]{--diam:76}

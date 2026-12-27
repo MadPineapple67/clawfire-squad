@@ -20,7 +20,7 @@ window.clawfireDuo = (() => {
   function remember() {
     try {localStorage.setItem(pref,JSON.stringify({mode,fraction}));} catch (_) {}
   }
-  const api={split:false,translate,mount,navigation};
+  const api={split:false,translate,mount,navigation,fullscreen};
   const tr=(zh,english)=>en?english:zh;
   const panel=document.createElement('section');
   panel.id='deck';
@@ -40,7 +40,11 @@ window.clawfireDuo = (() => {
       <div id="choices"><button data-mode="split"></button><button data-mode="auto"></button><button data-mode="classic"></button></div>
       <label id="split-caption" for="divider"></label>
       <div id="tuning"><input id="divider" type="range" min="32" max="68" step="0.5"><button id="center-fold"></button></div>
-      <small id="explain"></small><button id="close-layout"></button>
+      <small id="explain"></small>
+      <section id="screen-help" hidden aria-live="polite">
+        <strong></strong><p></p><p></p>
+      </section>
+      <div id="layout-buttons"><button id="screen-open"></button><button id="close-layout"></button></div>
     </div>`;
   const probe=document.createElement('div');
   probe.id='duo-geometry';
@@ -143,6 +147,7 @@ window.clawfireDuo = (() => {
     by('center-fold').textContent=tr('居中','Center');
     by('explain').textContent=api.split?tr('将分界线对齐折痕。上屏可以直接点按。','Align the divider with the fold. You can tap the top screen.'):tr('横屏游玩。切换到双屏可手动调整折痕。','Play in landscape or select Dual to position the fold.');
     by('close-layout').textContent=tr('完成','Done');
+    updateScreen();
   }
   function translate(english) {
     en=english;updateSettings();
@@ -174,13 +179,79 @@ window.clawfireDuo = (() => {
     }
     renderSlots();
   }
-  function show(open){
+  const appMode=matchMedia('(display-mode: standalone)');
+  const installed=()=>navigator.standalone===true || appMode.matches;
+  const fullElement=()=>document.fullscreenElement || document.webkitFullscreenElement;
+  const root=document.documentElement;
+  function updateScreen(){
+    const active=!!fullElement();
+    const label=active?tr('退出全屏','Exit full screen'):tr('全屏','Full screen');
+    const button=by('touch-fullscreen');
+    button.title=button.ariaLabel=label;
+    button.setAttribute('aria-pressed',String(active));
+    by('screen-open').textContent=label;
+    const redundant=installed()&&!active;
+    button.hidden=by('screen-open').hidden=redundant;
+  }
+  function explainScreen(exiting){
+    const apple=/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints>1 && /Mac/.test(navigator.platform));
+    const [heading,primary,secondary]=by('screen-help').children;
+    heading.textContent=exiting?tr('无法退出全屏','Could not exit full screen'):
+      tr('浏览器未进入全屏','The browser did not enter full screen');
+    primary.textContent=exiting?tr('请使用浏览器的退出全屏按钮。','Use the browser’s exit full screen control.'):
+      apple?tr('在 Safari 的页面菜单中点「共享」→「添加到主屏幕」，开启「作为网页 App 打开」。',
+        'In Safari, tap Share → Add to Home Screen. Turn on Open as Web App.'):
+      tr('请用系统浏览器打开游戏，再从浏览器菜单选择全屏或安装应用。',
+        'Open the game in your browser and use its full screen or install option.');
+    secondary.textContent=exiting?'':apple?
+      tr('点「添加」，再从主屏幕启动游戏。临时游玩也可在页面菜单中找「隐藏工具栏」。',
+        'Tap Add, then launch from the Home Screen. For this session, look for Hide Toolbar in the page menu.'):
+      tr('如果已添加到主屏幕，请从主屏幕图标启动。','If installed, launch from the Home Screen icon.');
+    show(true,true);
+  }
+  let screenTimer;
+  function screenChanged(){
+    clearTimeout(screenTimer);
+    if (!by('screen-help').hidden) show(false);
+    position();
+  }
+  async function fullscreen(){
     window.clawfireTouchRelease?.();
-    if(open && body.dataset.deckMode==='battle') {
+    clearTimeout(screenTimer);
+    const exiting=!!fullElement();
+    const fn=exiting?(document.exitFullscreen||document.webkitExitFullscreen):
+      (root.requestFullscreen||root.webkitRequestFullscreen);
+    if(!fn || (!exiting && (document.fullscreenEnabled??document.webkitFullscreenEnabled)===false)){
+      explainScreen(exiting);
+      return;
+    }
+    if(!by('layout-box').hidden) show(false);
+    const failed=()=>{if(!!fullElement()===exiting) explainScreen(exiting);};
+    // Some WebKit variants return void and do not send an error on denial.
+    screenTimer=setTimeout(failed,1600);
+    try {
+      await fn.call(exiting?document:root);
+    } catch (_) {
+      clearTimeout(screenTimer);
+      failed();
+      return;
+    }
+    if (!api.split && !exiting && fullElement()) {
+      try {await screen.orientation?.lock?.('landscape');} catch (_) {}
+    }
+    canvas.focus();
+  }
+  function show(open,help=false){
+    window.clawfireTouchRelease?.();
+    if(open && by('layout-box').hidden && body.dataset.deckMode==='battle') {
       const pause=by('touch-tools').querySelector('[data-code="Escape"]');
       if(pause && !pause.hidden) bridge.pause();
     }
+    by('screen-help').hidden=!help;
+    by('layout-box').classList.toggle('help',help);
     by('layout-box').hidden=!open;
+    if(open) by('layout-box').scrollTop=0;
     by('layout-open').setAttribute('aria-expanded',String(open));
     if (!open) canvas.focus();
   }
@@ -189,6 +260,10 @@ window.clawfireDuo = (() => {
     canvas.width=1280;canvas.height=720;
     by('layout-open').onclick=()=>show(by('layout-box').hidden);
     by('close-layout').onclick=()=>show(false);
+    by('screen-open').onclick=fullscreen;
+    for (const name of ['fullscreenchange','webkitfullscreenchange'])
+      document.addEventListener(name,screenChanged);
+    appMode.addEventListener?.('change',updateScreen);
     by('divider').oninput=e=>{fraction=Number(e.target.value)/100;position();remember();};
     by('center-fold').onclick=()=>{fraction=.5;position();remember();};
     for(const b of settings.querySelectorAll('[data-mode]')) b.onclick=()=>{

@@ -205,6 +205,7 @@
   zone.oncontextmenu = e => e.preventDefault();
   document.getElementById('touch-fullscreen').onclick = async () => {
     releaseAll();
+    if (deck) return deck.fullscreen();
     try {
       if (document.fullscreenElement) { await document.exitFullscreen(); return; }
       await document.documentElement.requestFullscreen();
