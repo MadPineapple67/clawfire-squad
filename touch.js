@@ -14,6 +14,9 @@
   hint.innerHTML = '请将手机横过来游玩<br>Rotate your phone to landscape';
   document.body.append(hint);
   const portrait = matchMedia('(orientation: portrait)');
+  const deck = window.clawfireDuo;
+  const blockedByRotation = () => portrait.matches && !deck?.split;
+  const navKeys = new Map();
   const keys = {KeyA:['a',65],KeyD:['d',68],KeyW:['w',87],KeyS:['s',83],KeyJ:['j',74],Space:[' ',32],ShiftLeft:['Shift',16],KeyQ:['q',81],KeyE:['e',69],Escape:['Escape',27]};
   const pointers = new Map(), counts = new Map();
   const actions = {KeyA:'move_left',KeyD:'move_right',KeyW:'aim_up',KeyS:'move_down',KeyJ:'shoot',Space:'jump',ShiftLeft:'roll',KeyQ:'ammo_next',KeyE:'interact',Escape:'pause'};
@@ -28,6 +31,18 @@
     duel: [{KeyJ:'攻击',ShiftLeft:'闪避',KeyQ:'反击'}, {KeyJ:'HIT',ShiftLeft:'DODGE',KeyQ:'COUNTER'}]
   };
   function key(code, pressed) {
+    // Track the original event through a page change, including releases.
+    const nav = pressed ? deck?.navigation(code) : navKeys.get(code);
+    if (nav) {
+      if (pressed) navKeys.set(code,nav); else navKeys.delete(code);
+      canvas.dispatchEvent(new KeyboardEvent(pressed?'keydown':'keyup',{
+        code:nav[0],key:nav[0],keyCode:nav[1],which:nav[1],bubbles:true,cancelable:true
+      }));
+      // Let Godot consume the synthetic menu key before restoring touch hints.
+      if (pressed) requestAnimationFrame(() => requestAnimationFrame(markTouch));
+      else markTouch();
+      return;
+    }
     if (handler) {handler(actions[code], pressed); return;}
     // Compatibility for previously exported packs without the action bridge.
     const [value, number] = keys[code];
@@ -72,7 +87,7 @@
   // must not allow inputs through the rotate screen.
   function orientationChanged() {
     releaseAll();
-    const blocked = portrait.matches;
+    const blocked = blockedByRotation();
     for (const el of [canvas, ui, toggle, document.getElementById('loading')]) {
       if (el) el.inert = blocked;
     }
@@ -85,19 +100,19 @@
   window.clawfireSetTouchHandler = callback => {
     releaseAll();
     handler = callback;
-    if (handler && portrait.matches) handler('portrait', true);
+    if (handler && blockedByRotation()) handler('portrait', true);
   };
   function markTouch() {if (handler) handler('touch', true);}
   // Canvas taps also choose touch hints in menus; merely enabling controls does not.
   canvas.addEventListener('pointerdown', e => {
-    if (portrait.matches || e.pointerType !== 'touch') return;
+    if (blockedByRotation() || e.pointerType !== 'touch') return;
     if (!manual && !enabled) { enabled = true; update(); }
     markTouch();
   });
   // On a hybrid laptop an external keyboard may belong to P2. Never cancel
   // P1's live gesture or override a deliberate toggle.
   window.addEventListener('keydown', e => {
-    if (portrait.matches) {
+    if (blockedByRotation()) {
       e.preventDefault(); e.stopImmediatePropagation(); return;
     }
     if (window.clawfireTouchCoop || !enabled || manual || !e.isTrusted || e.repeat || padPointer !== null || pointers.size) return;
@@ -139,10 +154,13 @@
     const full = document.getElementById('touch-fullscreen');
     full.textContent = full.title = en ? 'Full screen' : '全屏';
     toggle.textContent = toggle.title = en ? 'Touch' : '触控';
-    hint.innerHTML = en ? 'Rotate your phone to landscape' : '请将手机横过来游玩';
+    deck?.translate(en);
+    hint.textContent = deck && navigator.maxTouchPoints
+      ? (en ? 'Rotate to landscape or choose Dual in Layout' : '横屏游玩，或点「布局」选择双屏')
+      : (en ? 'Rotate your phone to landscape' : '请将手机横过来游玩');
   };
   toggle.onclick = () => {
-    if (portrait.matches) return;
+    if (blockedByRotation()) return;
     manual = true; enabled = !enabled; update();
     if (enabled) markTouch();
     canvas.focus();
@@ -150,7 +168,7 @@
   window.clawfireTouchReady = () => {ready = true; update();};
   ui.querySelectorAll('[data-code]').forEach(button => {
     button.onpointerdown = e => {
-      if (portrait.matches || button.hidden) return;
+      if (blockedByRotation() || button.hidden) return;
       e.preventDefault(); canvas.focus(); button.setPointerCapture(e.pointerId);
       markTouch();
       setKeys(e.pointerId, [button.dataset.code]);
@@ -170,10 +188,15 @@
     stick.style.transform = `translate(${x/distance*radius*.55}px,${y/distance*radius*.55}px)`;
   }
   zone.onpointerdown = e => {
-    e.preventDefault(); if (portrait.matches || padPointer !== null || (e.button !== undefined && e.button !== 0)) return;
+    e.preventDefault(); if (blockedByRotation() || padPointer !== null || (e.button !== undefined && e.button !== 0)) return;
     canvas.focus(); padPointer=e.pointerId; originX=e.clientX; originY=e.clientY;
     markTouch();
-    pad.style.left=`${originX}px`; pad.style.top=`${originY}px`; pad.style.display='block';
+    if (deck?.split) {
+      const box=zone.getBoundingClientRect();
+      originX=box.left+box.width/2; originY=box.top+box.height/2;
+    } else {
+      pad.style.left=`${originX}px`; pad.style.top=`${originY}px`; pad.style.display='block';
+    }
     zone.setPointerCapture(e.pointerId); movePad(e);
   };
   zone.onpointermove = movePad;
@@ -184,13 +207,28 @@
   zone.oncontextmenu = e => e.preventDefault();
   document.getElementById('touch-fullscreen').onclick = async () => {
     releaseAll();
+    if (deck) return deck.fullscreen();
     try {
       if (document.fullscreenElement) { await document.exitFullscreen(); return; }
       await document.documentElement.requestFullscreen();
-      if (screen.orientation?.lock) await screen.orientation.lock('landscape');
+      if (!deck?.split && screen.orientation?.lock) await screen.orientation.lock('landscape');
     } catch (_) { /* iOS / embedded browsers can require manual rotation. */ }
     canvas.focus();
   };
+  if (deck) {
+    Object.assign(actions,{Digit1:'ammo_1',Digit2:'ammo_2',Digit3:'ammo_3'});
+    deck.mount({
+      pause() {key('Escape',true); key('Escape',false);},
+      changed() {
+        if (deck.split) {enabled=true; manual=true;}
+        update(); orientationChanged();
+      },
+      slot(id,code) {
+        if (code) {canvas.focus();markTouch();}
+        setKeys(id,code?[code]:[]);
+      }
+    });
+  }
   window.addEventListener('blur',releaseAll);
   window.addEventListener('pagehide',releaseAll);
   window.addEventListener('resize',releaseAll);

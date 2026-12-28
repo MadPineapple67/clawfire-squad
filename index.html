@@ -2,7 +2,13 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clawfire Squad</title>
-<link rel="icon" type="image/png" href="index.png">
+<link rel="manifest" href="duo.webmanifest">
+<link rel="apple-touch-icon" sizes="240x240" href="duo-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="喵弹突击">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#060c13">
 <meta name="author" content="MadPineapple67">
 <meta name="copyright" content="© 2026 MadPineapple67. All rights reserved.">
 <style>
@@ -57,13 +63,14 @@ button{font:inherit;background:#ffca59;color:#0c1723;border:0;cursor:pointer;bor
 <textarea id="report-text" aria-labelledby="report-heading" readonly></textarea>
 <button id="report-copy"></button><button id="report-back"></button>
 </section></div>
-<script src="beta.js?v=0.9.2"></script>
-<link rel="stylesheet" href="touch.css?v=0.9.2">
-<script src="touch.js?v=0.9.2"></script><script src="pack-loader.js?v=0.9.2"></script>
+<script src="beta.js?v=0.9.3"></script>
+<link rel="stylesheet" href="touch.css?v=0.9.3">
+<link rel="stylesheet" href="duo.css?v=0.9.3">
+<script src="duo-music.js?v=0.9.3"></script><script data-main src="duo.js?v=0.9.3"></script><script src="touch.js?v=0.9.3"></script><script src="pack-loader.js?v=0.9.3"></script>
 <script src="index.js"></script><script>
-const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":413118896,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const release={"key":"b4H7zUiftvopvEnuDx42Yod4iDkvTephyMatVkiX+ZE=","manifest":"c67501f37d011f3b33c0a5399eb0f5ce600dcd9b86e0618ece16047f54370923"};
-const version='0.9.2';
+const config={"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":264264516,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const release={"key":"Rs1uhagu6u3KP9SmPj303CZ/lxti+KTvFXTQasogNCw=","manifest":"9a9ad29286214f9cef80070516f90f6b5e1c08f4b4ed90b5d9ba7fecb5ec68c9"};
+const version='0.9.3';
 const byId=id=>document.getElementById(id);
 const start=byId('start'),message=byId('message'),progress=byId('progress'),language=byId('locale');
 let zh=false;
@@ -77,10 +84,10 @@ function labels(){
  byId('mission').textContent='BETA '+version+(zh?'   ·   单人 / 本地双人':'   ·   Solo / Local co-op');
  start.textContent=zh?'开始游戏':'Play';
  language.textContent=zh?'中文 / EN':'EN / 中文';
- byId('load-note').textContent=zh?'首次加载约 425 MB · 建议使用 Wi-Fi':'First load ≈ 425 MB · Wi-Fi recommended';
+ byId('load-note').textContent=zh?'首次加载约 277 MB · 建议使用 Wi-Fi':'First load ≈ 277 MB · Wi-Fi recommended';
  let available=true;
  try{localStorage.getItem('clawfire.armory.v1');}catch(_){available=false;}
- byId('help').textContent=!available?(zh?'仅限横屏 · 浏览器已禁用存储，本次无法存档。':'Landscape only · Storage blocked. This run cannot be saved.'):zh?'仅限横屏 · 触控仅操作 1P\n存档保存在当前浏览器，从本关整备继续。':'Landscape only · Touch for P1\nResume from the armory in this browser.';
+ byId('help').textContent=!available?(zh?'浏览器已禁用存储，本次无法存档。':'Storage blocked. This run cannot be saved.'):matchMedia('(any-pointer: coarse)').matches?(zh?'默认横屏 · 点「布局」可选双屏':'Landscape · Select Dual in Layout'):(zh?'存档保存在当前浏览器，从本关整备继续。':'Resume from the armory in this browser.');
  byId('load-report').textContent=zh?'复制错误信息':'Copy error details';
 }
 labels();

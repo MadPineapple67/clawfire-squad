@@ -1,0 +1,11 @@
+{
+  "name": "喵弹突击 · Clawfire Squad",
+  "short_name": "喵弹突击",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060c13",
+  "theme_color": "#060c13",
+  "icons": [{"src": "duo-icon.png", "sizes": "240x240", "type": "image/png"}]
+}

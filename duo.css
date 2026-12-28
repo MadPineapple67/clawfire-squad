@@ -1,0 +1,108 @@
+/* The canvas has a fixed 1280x720 backing store. Only its display size follows the fold. */
+#duo-geometry{position:fixed;visibility:hidden;pointer-events:none;top:env(viewport-segment-height 0 0,0px);
+ height:calc(env(viewport-segment-top 0 1,0px) - env(viewport-segment-height 0 0,0px));
+ padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+body{background:#060c13;--gold:#ffc45b;--ice:#83e2da;--rail:clamp(32px,calc(44 * var(--u)),62px);-webkit-text-size-adjust:100%}
+body canvas,body #loading{position:fixed;inset:auto;left:var(--viewX);top:var(--viewY);width:var(--viewW)!important;height:var(--viewH)!important}
+body #splash{width:100%;font-size:calc(1.6 * var(--vw1))}
+body.duo #touch-ui,body.duo #loading{visibility:visible!important}
+body.duo #rotate-hint,body.duo #touch-toggle,body:not(.duo) #deck,#layout-tools [hidden]{display:none!important}
+body.duo #touch-ui,#deck{position:fixed;inset:auto;left:var(--x);top:var(--deckY);width:var(--dw);height:var(--dh)}
+#deck,#layout-tools{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#deck{z-index:3;overflow:hidden;touch-action:none;color:#adc6ce;box-shadow:inset 0 3px #c17e37,inset 0 6px #111c28,inset 0 -5px #08101a;
+ background:repeating-linear-gradient(0deg,#0d192415 0 1px,transparent 1px 4px),
+ radial-gradient(ellipse at 50% 8%,#314858,#1d303d 62%,#0f202e);font:bold clamp(10px,calc(14 * var(--u)),20px) system-ui}
+.deck-rail,.deck-foot{display:flex;align-items:center;position:absolute;left:3%;right:3%;gap:1em;letter-spacing:.1em}
+.deck-rail{top:5px;height:var(--rail);border-bottom:1px solid #93b7c43d}
+.plate{font:italic 1000 1.22em system-ui;color:#182331;background:var(--gold);padding:0 .6em;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
+.plate b{color:#944721}
+.deck-rail i,.deck-foot i{flex:1;height:.55em;background:repeating-linear-gradient(115deg,#7694a539 0 4px,transparent 4px 8px)}
+.deck-rail i{margin-right:34%}
+.deck-foot{bottom:3%;font:700 .78em monospace;color:#7a99a8;letter-spacing:.15em}
+.deck-foot b{color:#b0c6d0}
+.short-deck .deck-foot{display:none}
+#telemetry{position:absolute;left:50%;top:55%;width:24%;transform:translate(-50%,-50%);text-align:center}
+#standby{display:grid;justify-items:center;gap:.55em;line-height:1.4}
+#standby svg{width:46%;color:var(--gold);filter:drop-shadow(0 3px #122331)}
+#standby strong{color:#fff1d5;font-size:1.06em}
+#standby span{font-size:.9em}
+#deck.armed #standby,#deck:not(.armed) #slots{display:none}
+#slots{display:grid;gap:calc(var(--u) * 8)}
+#slots button{display:flex;align-items:center;padding:0 5%;gap:4%;background:#0c1b27;color:#c5dbe1;border:1px solid #52758a;
+ height:calc(50 * var(--u));box-shadow:0 2px #081421;font-size:.95em;touch-action:none}
+#slots i{width:26%;aspect-ratio:25/14;background:url(hud.png) 0 0/100% 700% no-repeat;image-rendering:pixelated}
+#slots strong{margin-left:auto;font:900 1.28em monospace;color:var(--ice)}
+#slots button[aria-pressed=true]{border-color:var(--gold);color:#fff1cd;background:#4e3926;box-shadow:inset 3px 0 var(--gold),0 2px #0a151b}
+#slots button[aria-pressed=true] strong{color:var(--gold)}
+#slots button:disabled{opacity:.52}
+body.duo #touch-ui #touch-zone,body.duo #touch-ui #touch-pad{display:block!important;position:absolute;left:18%;top:55%;bottom:auto;
+ transform:translate(-50%,-50%);width:calc(186 * var(--u));height:calc(186 * var(--u));border-radius:50%}
+body.duo #touch-pad{background:radial-gradient(circle,#0d1922 0 40%,#293e4d 41% 42%,#10212f 43% 66%,#395261 67% 68%,#0a1723 69%);
+ box-shadow:0 3px 1px #65839266,0 -3px #0a1621,0 0 0 5px #192c36;border:1px solid #48616b;color:var(--ice);font:bold calc(25 * var(--u)) system-ui}
+body.duo #touch-stick{width:42%;height:42%;top:29%;left:29%;transform:none;background:radial-gradient(circle at 48% 44%,#304858 0 46%,#1c2d3a 49%,#526b79 53%,#304757 64%,#192e3a 66%);
+ box-shadow:0 4px #07131d,0 6px 10px #030711aa,inset 0 2px #91b1b8}
+body.duo #touch-ui #touch-actions{--u:inherit;display:block!important;right:1.8%;bottom:auto;top:55%;transform:translateY(-50%);
+ width:calc(235 * var(--u));height:calc(210 * var(--u))}
+body.duo #touch-ui #touch-actions button{right:auto;bottom:auto;left:var(--ax);top:var(--ay);transform:translate(-50%,-50%);font-size:0;
+ width:calc(var(--diam) * var(--u));height:calc(var(--diam) * var(--u));color:var(--ink,#f0f9ff);text-shadow:none;
+ background:linear-gradient(var(--face,#5c7789),var(--base,#304957));border:1px solid #ffffff4d;
+ box-shadow:inset 0 2px #ffffff50,inset 0 -4px #0003,0 3px 0 2px #091722,0 3px 0 3px #638090,0 7px 8px #0c162599}
+body.duo #touch-ui #touch-actions button.held{filter:brightness(1.3);transform:translate(-50%,-46%);box-shadow:0 0 0 3px #0d1921}
+body.duo #touch-actions button::after{content:attr(data-legend);white-space:pre-line;font:900 clamp(10px,calc(14 * var(--u)),22px)/1.15 system-ui}
+body.duo [data-code=KeyJ]{--ax:78%;--ay:51%;--diam:94;--face:#ffdc77;--base:#f48b35;--ink:#492512}
+body.duo [data-code=Space]{--ax:39%;--ay:77%;--diam:76;--face:#a2f6dc;--base:#49b1ae;--ink:#0d3039}
+body.duo [data-code=ShiftLeft]{--ax:16%;--ay:41%;--diam:64}
+body.duo [data-code=KeyQ]{--ax:47%;--ay:17%;--diam:64}
+body.duo [data-code=KeyE]{--ax:8%;--ay:83%;--diam:56;--face:#267780;--base:#174557}
+body.duo:not([data-deck-mode=battle]) #touch-actions button:not([data-code=KeyJ],[data-code=Space]){display:none}
+body.duo:not([data-deck-mode=battle]) [data-code=Space]{--ax:24%;--ay:62%;--diam:90}
+body.duo:not([data-deck-mode=battle]) [data-code=KeyJ]{--ax:74%;--ay:39%;--diam:100}
+body.duo[data-deck-mode=battle] #touch-ui[data-profile=duel] :is(#touch-zone,#touch-pad){display:none!important}
+body.duo #touch-ui #touch-tools{top:5px;left:auto;right:3%;height:var(--rail);align-items:center}
+body.duo #touch-ui #touch-tools button,#layout-open{width:var(--rail);height:85%;border:1px solid #718692;color:#ffe1ad;background:#102231;border-radius:5px}
+#layout-tools{position:fixed;z-index:10;inset:0;pointer-events:none}
+#layout-tools button,#layout-box{pointer-events:auto;touch-action:manipulation}
+/* Keep the armory and combat HUD clear. Portrait must always offer a way to split. */
+@media (orientation:landscape){
+ body:not(.duo):is(.in-prep,.in-coop-prep,.in-game:not(.game-paused),[data-controls=story],[data-controls=film]) #layout-open{display:none}
+}
+#layout-open{position:absolute;top:6px;left:50%;transform:translateX(-50%);font:bold 12px system-ui;width:62px;height:30px}
+body.duo #layout-open{top:calc(var(--deckY) + 5px + var(--rail)*.075);left:calc(var(--x) + var(--dw)*.97 - 2 * var(--rail) - 12px);
+ transform:translateX(-100%);height:calc(var(--rail)*.85);width:calc(1.8 * var(--rail))}
+#layout-box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,410px);box-sizing:border-box;max-height:94vh;
+ overflow:auto;background:#142736;border:2px solid #7392a2;box-shadow:0 8px 32px #0009;border-radius:10px;padding:16px;
+ display:grid;gap:10px;font:700 14px system-ui;color:#ffdda5}
+.duo #layout-box{top:calc(var(--deckY) + var(--dh)*.5);max-height:min(94vh,calc(var(--dh) - 4px))}
+#choices,#tuning{display:flex;gap:6px}
+#layout-box button{padding:9px 12px;font-weight:800;flex:1}
+#choices button:not([aria-pressed=true]),#center-fold{background:#314859;color:#d0e5fa}
+#divider{accent-color:var(--gold);flex:4;touch-action:none;min-width:0}
+#explain{color:#d5e4ee}
+.narrow-deck #slots button{height:38px}
+.narrow-deck #slots span{display:none}
+.narrow-deck #slots i{width:44%}
+.short-deck #slots button{height:calc(46 * var(--u))}
+.short-deck #layout-box{gap:4px;padding:6px}
+.short-deck #layout-box button{padding:6px}
+.short-deck #explain{display:none}
+#layout-buttons{display:flex;gap:8px}
+#layout-buttons #screen-open{background:#314859;color:#d0e5fa}
+#layout-box.help>:not(#screen-help,#layout-buttons),#layout-box.help #screen-open{display:none}
+#screen-help strong{font-size:1.12em;color:var(--gold)}
+#screen-help p{margin:.65em 0 0;color:#edf6fc;line-height:1.5;font-weight:500}
+#screen-help p:last-child{color:#abd4df}
+#touch-fullscreen[hidden]{display:none!important}
+#touch-fullscreen[aria-pressed=true]::after{transform:scale(.75);border-color:var(--ice)}
+#layout-box.help{width:min(92vw,460px)}
+.short-deck #screen-help{font-size:12px}
+body.duo.short-deck #touch-ui #touch-actions,body.duo.short-deck #touch-ui #touch-zone,body.duo.short-deck #touch-ui #touch-pad,.short-deck #telemetry{top:60%}
+body.duo.narrow-deck:not(.short-deck) #touch-ui #touch-actions{height:calc(280 * var(--u))}
+body.duo.narrow-deck:not(.short-deck) #touch-actions [data-code=ShiftLeft]{--diam:76}
+body.duo.narrow-deck:not(.short-deck) #touch-actions [data-code=KeyQ]{--diam:78}
+body.duo.narrow-deck:not(.short-deck) #touch-actions [data-code=KeyE]{--diam:68;--ay:96%}
+body.duo.narrow-deck #touch-actions [data-code=KeyE]::after{font-size:9px}
+body.duo.narrow-deck #touch-actions [data-code=KeyQ]::after{overflow-wrap:anywhere}
+body.duo #touch-ui #touch-actions [data-code=KeyE]{white-space:pre-line;line-height:0}
+body.duo #touch-ui #touch-actions [data-code=KeyE]::after{display:block}
+body.duo:has(#layout-box:not([hidden])) :is(#touch-ui,#deck){pointer-events:none}
+body.duo:has(#layout-box:not([hidden])) :is(#touch-ui,#deck) *{pointer-events:none!important}
